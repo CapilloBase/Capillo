@@ -1,36 +1,32 @@
 {
   "name": "capillo",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Capillo trading workspace and local product simulation",
   "type": "module",
   "packageManager": "bun@1.4.2",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 127.0.0.1 --port 5178",
     "build": "vite build",
-    "preview": "vite preview",
-    "check": "tsc --noEmit",
-    "lint": "tsc --noEmit",
-    "format": "prettier --write src index.html vite.config.ts tsconfig.json",
+    "preview": "node serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:wallet": "node tests/wallet-browser.mjs",
     "push:origin": "git push origin main",
     "push:public": "python3 scripts/sync-public.py",
     "push:all": "bun run push:origin && bun run push:public"
   },
   "dependencies": {
-    "@tanstack/react-router": "^1.170.41",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "lucide-react": "^0.577.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "tailwind-merge": "^3.5.0"
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.2.1",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "@vitejs/plugin-react": "^5.2.0",
-    "tailwindcss": "^4.2.1",
-    "typescript": "^5.8.3",
-    "vite": "^8.1.5"
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright": "1.66.1",
+    "vite": "^8.4.6"
   }
 }

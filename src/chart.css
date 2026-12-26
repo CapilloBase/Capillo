@@ -1,0 +1,235 @@
+.chartFrame {
+  padding: 15px 20px 9px;
+  position: relative;
+  outline: 0;
+  display: flex;
+  flex-direction: column;
+}
+.chartFrame.enlarged {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  padding: 24px;
+  background: var(--paper);
+  overflow: auto;
+}
+.chartFrame.enlarged .tapePlot {
+  flex: 1;
+  min-height: 260px;
+}
+.focusTitle {
+  font-size: 18px;
+  margin: 5px 0 18px;
+}
+.focusTitle span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.plotControls {
+  gap: 12px;
+  font-size: 12px;
+  min-height: 30px;
+}
+.plotControls > div {
+  gap: 3px;
+}
+.plotControls > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+.plotControls > div.rightTools {
+  margin-left: auto;
+  border: 0;
+  padding: 0;
+}
+.plotControls button,
+.scaleTools button {
+  padding: 6px 8px;
+  min-height: 28px;
+  color: var(--muted);
+  line-height: 1.22;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.plotControls button:hover,
+.scaleTools button:hover,
+.plotControls button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--ink);
+}
+.plotControls .indicators button[aria-pressed='true'] {
+  background: transparent;
+  color: var(--chart);
+}
+.plotControls .rightTools button {
+  padding-right: 0;
+}
+.ohlc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 13px;
+  color: var(--muted);
+  font: 11px/17px var(--mono);
+  letter-spacing: -0.03em;
+  padding: 14px 0 3px;
+}
+.ohlc b {
+  font-weight: 400;
+}
+.tapePlot {
+  position: relative;
+  cursor: crosshair;
+  width: 100%;
+  height: clamp(268px, 33vh, 466px);
+  min-width: 0;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.tapePlot svg {
+  position: absolute;
+  inset: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.tapePlot text {
+  font: 11px var(--mono);
+  fill: var(--muted);
+  letter-spacing: -0.025em;
+}
+.scaleTools {
+  position: absolute;
+  display: flex;
+  bottom: 40px;
+  right: calc(50% + 26px);
+  translate: 50% 0;
+  opacity: 0;
+  transition: opacity 0.18s;
+  gap: 2px;
+  border-radius: 6px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.chartFrame:hover .scaleTools,
+.chartFrame:focus-within .scaleTools {
+  opacity: 1;
+}
+.scaleTools button {
+  padding: 5px 7px;
+}
+.scaleTools button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.chartFrame {
+  flex: 1;
+  min-width: 0;
+  container-type: inline-size;
+}
+.chartFrame.enlarged {
+  container-type: normal;
+}
+.tapePlot {
+  flex-grow: 1;
+}
+.plotControls,
+.plotControls > div,
+.scaleTools,
+.focusTitle {
+  display: flex;
+  align-items: center;
+}
+.plotControls button,
+.scaleTools button {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plotControls button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--soft2);
+}
+.plotControls .indicators button[aria-pressed='true'] {
+  color: var(--chart);
+  background: none;
+}
+.scaleTools {
+  box-shadow: 0 2px 5px #1425400a;
+}
+.ohlc .pos {
+  color: var(--pos);
+}
+.ohlc .neg {
+  color: var(--neg);
+}
+.focusTitle {
+  gap: 14px;
+}
+@container (max-width:560px) {
+  .plotControls {
+    gap: 6px;
+  }
+  .plotControls > div {
+    gap: 0;
+  }
+  .plotControls > div + div {
+    padding-left: 6px;
+  }
+  .plotControls button {
+    padding: 5px;
+  }
+  .ohlc {
+    gap: 4px 10px;
+  }
+}
+@container (max-width:443px) {
+  .plotControls .indicators {
+    order: 4;
+    width: 100%;
+    border: 0;
+    padding: 3px 0 0;
+  }
+  .plotControls {
+    flex-wrap: wrap;
+    gap: 1px 6px;
+  }
+  .plotControls > div:first-child button {
+    padding-inline: 7px;
+  }
+  .ohlc {
+    padding-top: 5px;
+    font-size: 10.5px;
+  }
+}
+@container (max-width:314px) {
+  .plotControls > div:first-child button {
+    padding-inline: 4px;
+  }
+  .ohlc {
+    gap: 2px 6px;
+  }
+}
+@media (max-width: 650px) {
+  .chartFrame,
+  .chartFrame.enlarged {
+    padding: 11px 13px 7px;
+  }
+  .chartFrame.enlarged .plotControls {
+    flex-wrap: wrap;
+    gap: 3px 6px;
+  }
+  .chartFrame.enlarged .plotControls button {
+    padding: 6px;
+  }
+  .chartFrame.enlarged .plotControls .indicators {
+    order: 4;
+    width: 100%;
+    border: none;
+    padding: 0;
+  }
+  .tapePlot {
+    height: clamp(228px, 32svh, 324px);
+  }
+}

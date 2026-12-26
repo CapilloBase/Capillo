@@ -1,0 +1,361 @@
+.guideSite {
+  overflow: clip;
+  --text: #434852;
+  --muted: #676c76;
+}
+.guideSite .siteHeader {
+  top: 0;
+  box-shadow: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.guideSite .siteHeader:not(.expanded) .wordmark svg,
+.guideSite .end .wordmark svg {
+  color: var(--blue);
+}
+.guideBody {
+  width: min(calc(100% - 56px), 1330px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 215px minmax(0, 735px) 200px;
+  justify-content: space-between;
+  gap: clamp(28px, 5vw, 90px);
+  padding: 128px 0 96px;
+  align-items: start;
+  min-height: 100vh;
+}
+.guideSide,
+.guideIndex {
+  position: sticky;
+  top: 99px;
+  max-height: calc(100dvh - 129px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c8ccd4 transparent;
+  font-size: 14px;
+}
+.guideIndex {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 13px;
+  padding-top: 4px;
+  line-height: 1.5;
+}
+.guideIndex > a {
+  color: var(--muted);
+}
+.guideIndex > a:hover,
+.guideIndex > a[aria-current] {
+  color: var(--blue);
+}
+.guideIndex > div {
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+.guideIndex b {
+  color: var(--ink);
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 550;
+}
+.guideSide {
+  padding-right: 5px;
+}
+.guideNav label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #f6f7f9;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.guideNav label:focus-within {
+  border-color: var(--blue);
+}
+.guideNav input {
+  border: none;
+  outline: none;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 13px;
+}
+.guideNav nav {
+  display: grid;
+  gap: 1px;
+}
+.guideNav strong,
+.guideIndex strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.guideNav strong {
+  margin: 22px 12px 6px;
+}
+.guideNav nav a {
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.guideNav nav a:hover,
+.guideNav nav a.docFocus {
+  background: #f4f5f7;
+  color: var(--ink);
+}
+.guideNav nav a[aria-current] {
+  color: #0758cb;
+  background: #edf4ff;
+  font-weight: 550;
+}
+.guideNav nav p {
+  padding: 16px 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.guideToggle {
+  display: none;
+}
+.guideArticle {
+  min-width: 0;
+}
+.docBread,
+.docGo,
+.docArrows span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.docBread {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.docBread a,
+.docGo {
+  color: var(--blue);
+}
+.guideArticle h1,
+.notFound h1 {
+  font-size: clamp(39px, 3.6vw, 55px);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.053em;
+}
+.guideArticle .docLead {
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.018em;
+  margin-top: 18px;
+  color: var(--text);
+}
+.docRule {
+  margin-top: 36px;
+  height: 1px;
+  background: var(--line);
+}
+.guideArticle section {
+  margin: 36px 0;
+}
+.guideArticle h2 {
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  scroll-margin-top: 28px;
+}
+.guideArticle h2 a {
+  display: inline;
+}
+.guideArticle h2 svg {
+  display: inline;
+  margin-left: 9px;
+  opacity: 0;
+  color: var(--muted);
+}
+.guideArticle h2 a:hover svg,
+.guideArticle h2 a:focus-visible svg {
+  opacity: 1;
+}
+.guideArticle section p {
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--text);
+  margin-top: 13px;
+  letter-spacing: -0.006em;
+}
+.guideTable {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 18px 0 16px;
+}
+.guideTable table {
+  border-collapse: collapse;
+  width: 100%;
+  line-height: 1.6;
+  font-size: 14px;
+  text-align: left;
+  color: var(--text);
+}
+.guideTable td,
+.guideTable th {
+  padding: 13px 16px;
+  vertical-align: top;
+}
+.guideTable td {
+  border-top: 1px solid var(--line);
+}
+.guideTable th,
+.guideTable td:first-child {
+  color: var(--ink);
+  font-weight: 500;
+  min-width: 95px;
+}
+.guideTable th {
+  background: #f7f8fb;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.docGo {
+  font-size: 16px;
+  font-weight: 500;
+  width: fit-content;
+}
+.docGo:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.docArrows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 45px;
+  padding-top: 27px;
+}
+.docArrows a {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.docArrows a:hover {
+  color: var(--blue);
+}
+.docArrows small {
+  color: var(--muted);
+  font-weight: 400;
+}
+.docArrows a:last-child {
+  text-align: right;
+  align-items: flex-end;
+}
+.guideSite .end {
+  border-top: 1px solid var(--line);
+}
+.notFound {
+  min-height: 74vh;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 70px;
+  text-align: center;
+  padding: 30px;
+}
+.notFound > span {
+  color: var(--blue);
+}
+@media (max-width: 1150px) {
+  .guideBody {
+    grid-template-columns: 204px minmax(0, 740px);
+    gap: 40px;
+    max-width: 1040px;
+    padding-top: 111px;
+  }
+  .guideIndex {
+    display: none;
+  }
+}
+@media (max-width: 810px) {
+  .guideBody {
+    display: block;
+    width: 100%;
+    padding: 91px 17px 64px;
+    position: relative;
+  }
+  .guideToggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--text);
+    margin-bottom: 30px;
+  }
+  .guideToggle svg:last-child {
+    margin-left: auto;
+  }
+  .guideSide {
+    display: none;
+  }
+  .guideSide.visible {
+    display: block;
+    position: absolute;
+    inset: 143px 16px auto;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 10px 44px #1020501a;
+    padding: 12px;
+    max-height: calc(100svh - 175px);
+    z-index: 10;
+  }
+  .guideArticle h1 {
+    font-size: 37px;
+  }
+  .guideArticle h2 {
+    font-size: 23px;
+  }
+  .guideArticle .docLead {
+    font-size: 18px;
+    margin-top: 15px;
+  }
+  .guideArticle section p {
+    font-size: 15px;
+    line-height: 1.63;
+  }
+  .guideArticle section {
+    margin: 30px 0;
+  }
+  .docBread {
+    margin-bottom: 14px;
+  }
+  .guideTable table {
+    font-size: 13px;
+  }
+  .guideTable td,
+  .guideTable th {
+    padding: 10px 12px;
+  }
+  .docArrows a {
+    font-size: 13px;
+  }
+  .docArrows {
+    gap: 10px;
+  }
+}

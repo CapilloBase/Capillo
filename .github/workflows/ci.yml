@@ -37,15 +37,28 @@ jobs:
       DATABASE_URL: postgresql://capillo:capillo@127.0.0.1:5432/capillo_test
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: "1.4.2"
       - name: Install frontend dependencies
         run: bun install --frozen-lockfile
-      - name: Check frontend types
-        run: bun run check
+      - name: Test frontend simulation logic
+        run: bun run test
       - name: Build frontend
         run: bun run build
+      - name: Install Chrome for browser tests
+        run: bunx playwright install --with-deps chrome
+      - name: Test frontend in Chrome
+        env:
+          BROWSER: chrome
+        run: bun run test:browser
+      - name: Test wallet demo isolation in Chrome
+        env:
+          BROWSER: chrome
+        run: bun run test:wallet
       - name: Install backend dependencies
         working-directory: backend
         run: bun install --frozen-lockfile

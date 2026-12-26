@@ -1,0 +1,844 @@
+.tradeShell {
+  --gap: 15px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+.watchlist,
+.watchLine,
+.watchItem,
+.watchSearch,
+.scrollWatch,
+.addWatch {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.watchlist {
+  height: 50px;
+  overflow: hidden;
+  font-size: 12px;
+}
+.watchLine {
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  height: 100%;
+  position: relative;
+}
+.watchItem,
+.watchSearch {
+  position: relative;
+  flex: none;
+  height: 100%;
+  gap: 10px;
+  padding: 0 clamp(12px, 1.5vw, 31px);
+  justify-content: center;
+  white-space: nowrap;
+}
+.watchItem {
+  flex-grow: 1;
+}
+.watchItem + .watchItem:before {
+  content: '';
+  width: 1px;
+  height: 19px;
+  background: var(--line);
+  position: absolute;
+  left: 0;
+}
+.watchItem:hover,
+.watchSearch:hover,
+.scrollWatch:hover,
+.addWatch:hover,
+.instrument button:hover,
+.chartFoot button:hover {
+  color: var(--accent);
+  background: var(--soft);
+}
+.watchItem[aria-current='page'] {
+  background: color-mix(in srgb, var(--tint) 60%, transparent);
+}
+.watchItem[aria-current='page']:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 15px;
+  right: 15px;
+  height: 2px;
+  background: var(--blue);
+}
+.watchItem .ticker {
+  gap: 8px;
+  font-weight: 550;
+  font-size: 13px;
+}
+.watchItem .symbol {
+  width: 21px;
+  height: 21px;
+}
+.watchLine > .textLink {
+  padding-inline: 20px;
+  white-space: nowrap;
+}
+.watchSearch,
+.scrollWatch,
+.addWatch {
+  font-size: 13px;
+  font-weight: 500;
+  gap: 8px;
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+}
+.scrollWatch,
+.addWatch {
+  width: 34px;
+  height: 100%;
+  justify-content: center;
+  flex: none;
+}
+.addWatch {
+  width: 46px;
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+.tradeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(330px, 24vw, 402px);
+  gap: var(--gap);
+  align-items: stretch;
+}
+.marketPane,
+.orderPane,
+.tradeForm,
+.ticketBottom {
+  display: flex;
+  flex-direction: column;
+}
+.instrument {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, 1.5vw, 36px);
+  border-bottom: 1px solid var(--line);
+}
+.instrument button {
+  border-radius: 4px;
+}
+.instrumentKey {
+  display: grid;
+  grid-template-columns: auto 24px;
+  align-items: center;
+  column-gap: 5px;
+  position: relative;
+  min-height: 44px;
+  padding-left: 48px;
+}
+.instrumentKey > button:first-child,
+.instrumentMark span,
+.chartFoot,
+.chartFoot button,
+.ticketHeading,
+.ticketHeading button,
+.ticketCap,
+.positionHead,
+.positionHero,
+.positionButtons,
+.claimRow,
+.typeRow {
+  display: flex;
+  align-items: center;
+}
+.instrumentKey > button:first-child {
+  gap: 6px;
+}
+.instrumentKey .ticker {
+  font-size: 18px;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+.instrumentKey > .icon {
+  height: 22px;
+  width: 22px;
+}
+.instrumentKey > .icon svg {
+  width: 15px;
+}
+.instrumentKey .symbol {
+  position: absolute;
+  inset: 50% auto auto 0;
+  transform: translateY(-50%);
+  height: 38px;
+  width: 38px;
+}
+.instrumentKey > span {
+  font-size: 12px;
+  color: var(--muted);
+  grid-column: 1/3;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.instrumentMark {
+  text-align: left;
+  flex: none;
+  min-width: 72px;
+}
+.instrumentMark strong {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  font-weight: 550;
+  line-height: 1.2;
+}
+.instrumentMark span {
+  font-size: 12px;
+  margin-top: 2px;
+  font-weight: 500;
+  gap: 2px;
+}
+.miniStat {
+  display: grid;
+  text-align: left;
+  white-space: nowrap;
+  gap: 5px;
+  font-size: 13px;
+}
+.miniStat > span:first-child {
+  font-size: 12px;
+  color: var(--muted);
+}
+.miniStat strong {
+  font-weight: 500;
+}
+.miniStat .state {
+  font-weight: 500;
+}
+.chartFoot {
+  gap: 20px;
+  padding: 13px 20px;
+  min-height: 47px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chartFoot button {
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.chartFoot button:first-child {
+  color: var(--accent);
+}
+.chartFoot b {
+  margin-left: 5px;
+  font-weight: 500;
+}
+.chartFoot b:not(.up, .down) {
+  color: var(--ink);
+}
+.chartFoot i {
+  flex: 1;
+}
+.orderPane {
+  padding: 19px 20px 16px;
+  gap: 17px;
+  font-size: 13px;
+}
+.ticketHeading,
+.typeRow,
+.positionHead,
+.positionHero {
+  justify-content: space-between;
+  gap: 10px;
+}
+.ticketHeading h2 {
+  font-size: 16px;
+}
+.ticketHeading button {
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ticketHeading button:hover {
+  color: var(--accent);
+}
+.tradeForm {
+  flex: 1;
+  gap: 15px;
+}
+.sidePicker {
+  display: flex;
+  gap: 4px;
+  border-radius: 8px;
+  padding: 3px;
+  background: var(--soft2);
+}
+.sidePicker button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 36px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.sidePicker button:hover {
+  color: var(--ink);
+}
+.sidePicker button[aria-pressed='true'] {
+  color: var(--pos);
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px #131d310a,
+    0 1px 3px #131d3112;
+}
+.sidePicker button:nth-child(2)[aria-pressed='true'] {
+  color: var(--neg);
+}
+.typeRow {
+  margin-top: -7px;
+  border-bottom: 1px solid var(--line);
+}
+.typeRow > a {
+  color: var(--muted);
+}
+.typeRow > a:hover {
+  color: var(--accent);
+}
+.deskTabs.under {
+  gap: 22px;
+  min-width: 0;
+}
+.under button {
+  border-radius: 0;
+  min-height: 37px;
+  position: relative;
+  padding: 6px 0 9px;
+  font-size: 13px;
+}
+.deskTabs.under button:hover,
+.deskTabs.under button[aria-pressed='true'] {
+  color: var(--ink);
+  background: none;
+}
+.under button[aria-pressed='true']:before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--blue);
+}
+.lever {
+  font-weight: 500;
+  display: grid;
+  gap: 6px;
+}
+.lever b {
+  color: var(--accent);
+  font-weight: 550;
+  background: var(--tint);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.lever input {
+  display: block;
+  width: 100%;
+  height: 16px;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  margin: 0;
+}
+.lever input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--blue) var(--range), var(--soft2) var(--range));
+}
+.lever input::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--blue) var(--range), var(--soft2) var(--range));
+}
+.lever input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: white;
+  margin-top: -5px;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #002f7640;
+  border: 3px solid var(--blue);
+}
+.lever input::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  background: white;
+  border-radius: 50%;
+  border: 3px solid var(--blue);
+}
+.lever > div:last-child {
+  display: flex;
+  justify-content: space-between;
+}
+.lever button {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.lever button[aria-pressed='true'],
+.lever button:hover {
+  color: var(--accent);
+}
+.estimates {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  gap: 10px;
+}
+.ticketBottom {
+  margin-top: auto;
+  gap: 10px;
+}
+.ticketCap {
+  color: var(--muted);
+  gap: 5px;
+  justify-content: center;
+  font-size: 12px;
+}
+.ticketCap b {
+  color: var(--ink);
+  font-weight: 450;
+}
+.formError {
+  color: var(--neg);
+  font-size: 12px;
+}
+.totalLine {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.totalLine .datum strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 550;
+}
+.positionHero {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.positionPnl {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.positionPnl strong {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+.positionPnl small {
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.posSide {
+  display: inline-flex;
+  white-space: nowrap;
+  color: var(--pos);
+  font-weight: 500;
+  background: var(--good);
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 12px;
+}
+.posSide.down {
+  color: var(--neg);
+  background: var(--bad);
+}
+.positionHead {
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.positionHead .deskTabs {
+  gap: 26px;
+}
+.positionHead .under button {
+  min-height: 49px;
+  padding-block: 11px;
+}
+.positionHead .textLink {
+  font-size: 12px;
+  flex: none;
+}
+.positionButtons {
+  gap: 7px;
+  justify-content: flex-end;
+}
+.holdings .panelScroll {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.holdings th {
+  font-size: 12px;
+  background: var(--paper);
+  padding-block: 10px;
+}
+.holdings .ticker {
+  font-size: 13px;
+  gap: 8px;
+}
+.holdings .symbol {
+  height: 24px;
+  width: 24px;
+}
+.holdings .dataTable td {
+  padding-block: 12px;
+}
+.positionTable td > span > span {
+  font-size: 12px;
+}
+.claimRow {
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.moreRows {
+  padding: 15px 20px;
+}
+.pausedTicket {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+  flex: 1;
+}
+.pausedTicket > div:first-child {
+  margin-block: auto;
+  padding: 10px;
+}
+.pausedIcon {
+  background: var(--goldBg);
+  color: var(--gold);
+  padding: 12px;
+  margin: 0 auto 15px;
+  width: fit-content;
+  border-radius: 12px;
+}
+.pausedTicket .details {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.pausedTicket p {
+  margin-top: 8px;
+}
+@media (max-width: 1420px) {
+  .tradeShell {
+    --gap: 12px;
+  }
+  .instrument {
+    gap: 12px;
+    padding-inline: 16px;
+  }
+  .orderPane {
+    padding: 18px 17px 15px;
+  }
+  .tradeGrid {
+    grid-template-columns: minmax(0, 1fr) 324px;
+  }
+  .holdings .dataTable th,
+  .holdings .dataTable td {
+    padding-inline: 10px;
+  }
+  .holdings .dataTable th:first-child,
+  .holdings .dataTable td:first-child {
+    padding-left: 18px;
+  }
+  .holdings .dataTable td:last-child,
+  .holdings .dataTable th:last-child {
+    padding-right: 18px;
+  }
+}
+@media (max-width: 1290px) {
+  .chartFoot {
+    gap: 12px;
+    padding-inline: 15px;
+  }
+  .instrumentKey {
+    padding-left: 41px;
+  }
+  .instrumentKey .symbol {
+    width: 33px;
+    height: 33px;
+  }
+  .instrument {
+    gap: 10px;
+  }
+  .watchItem {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 1060px) {
+  .tradeGrid {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .miniStat:nth-child(3) {
+    display: none;
+  }
+  .instrument {
+    padding: 15px;
+    gap: 10px;
+  }
+  .instrumentMark strong {
+    font-size: 19px;
+  }
+  .chartFoot > span:nth-child(3) {
+    display: none;
+  }
+  .holdings .dataTable th,
+  .holdings .dataTable td {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .positionTable td > span > span {
+    display: block;
+    font-size: 11px;
+  }
+}
+@media (max-width: 940px) {
+  .tradeGrid {
+    grid-template-columns: minmax(0, 1fr) 285px;
+  }
+  .instrument {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 20px;
+  }
+  .instrumentKey {
+    grid-column: 1/3;
+    width: fit-content;
+  }
+  .instrumentMark {
+    margin-left: auto;
+    text-align: right;
+  }
+  .instrumentMark span {
+    justify-content: flex-end;
+  }
+  .miniStat:last-child {
+    text-align: right;
+    justify-content: end;
+  }
+  .orderPane {
+    padding-inline: 14px;
+  }
+  .chartFoot {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .watchSearch {
+    padding: 0 15px;
+  }
+  .watchItem {
+    padding-inline: 13px;
+  }
+  .positionTable .action.small {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 815px) {
+  .tradeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tradeShell {
+    --gap: 11px;
+  }
+  .orderPane {
+    padding: 17px 18px;
+  }
+  .tradeForm {
+    gap: 17px;
+  }
+  .instrument {
+    display: flex;
+    justify-content: space-between;
+  }
+  .instrumentMark {
+    margin-left: 0;
+    text-align: left;
+  }
+  .instrumentMark span {
+    justify-content: flex-start;
+  }
+  .miniStat:last-child {
+    text-align: left;
+    justify-content: start;
+  }
+  .chartFoot > span:nth-child(3) {
+    display: inline;
+  }
+  .watchSearch span,
+  .watchSearch .lucide-chevron-down {
+    display: none;
+  }
+  .watchSearch,
+  .addWatch {
+    padding: 0 11px;
+  }
+  .watchlist {
+    height: 44px;
+  }
+  .watchItem .ticker {
+    font-size: 12px;
+  }
+  .watchItem {
+    font-size: 11px;
+    gap: 7px;
+  }
+  .watchItem .symbol {
+    width: 19px;
+    height: 19px;
+  }
+  .positionTable,
+  .positionTable tbody {
+    display: block;
+  }
+  .positionTable thead {
+    display: none;
+  }
+  .positionTable tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 14px;
+    padding: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .positionTable tr:last-child {
+    border: 0;
+  }
+  .holdings .positionTable td:nth-child(n) {
+    border: 0;
+    padding: 0;
+    display: block;
+    font-size: 13px;
+  }
+  .positionTable td:nth-child(2) {
+    text-align: right;
+  }
+  .positionTable td:nth-child(n + 3):before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+  .positionTable td:last-child {
+    grid-column: 1/-1;
+  }
+  .positionButtons .action {
+    flex: 1;
+    padding: 9px;
+  }
+  .positionTable td:nth-child(5) {
+    grid-column: 1/3;
+  }
+  .positionTable td:nth-child(5) small {
+    display: inline;
+    font-size: 13px;
+  }
+  .positionTable td:nth-child(5) small:before {
+    content: ' / ';
+  }
+  .positionTable td > span > span {
+    display: inline;
+  }
+}
+@media (max-width: 600px) {
+  .tradeShell {
+    --gap: 10px;
+  }
+  .instrument {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 14px;
+    gap: 14px 10px;
+  }
+  .instrumentMark {
+    text-align: right;
+    margin-left: auto;
+  }
+  .instrumentMark span {
+    justify-content: flex-end;
+  }
+  .miniStat {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .miniStat:nth-child(5) {
+    text-align: center;
+  }
+  .miniStat:last-child {
+    text-align: right;
+    justify-content: end;
+  }
+  .miniStat > span:first-child {
+    font-size: 11px;
+  }
+  .chartFoot {
+    font-size: 11px;
+    gap: 10px;
+    min-height: 43px;
+    padding: 12px;
+  }
+  .chartFoot > span:nth-child(3),
+  .chartFoot button span {
+    display: none;
+  }
+  .chartFoot button {
+    font-size: 11px;
+  }
+  .chartFoot button svg {
+    width: 15px;
+    height: 15px;
+  }
+  .positionHead {
+    padding: 0 14px;
+  }
+  .positionHead > .textLink {
+    display: none;
+  }
+  .positionHead .deskTabs {
+    gap: 16px;
+  }
+  .positionHead .deskTabs button {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .positionHead .deskTabs button small {
+    font-size: 10px;
+  }
+  .ticketBottom .action.full {
+    min-height: 46px;
+  }
+  .positionTable tr {
+    padding: 16px;
+  }
+  .orderPane {
+    padding: 16px;
+  }
+  .scrollWatch {
+    display: none;
+  }
+  .watchlist .addWatch {
+    width: 36px;
+  }
+  .sidePicker button {
+    min-height: 38px;
+  }
+}

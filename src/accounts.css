@@ -1,0 +1,522 @@
+.deskPage {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 18px;
+}
+.deskPage .viewHead {
+  margin-bottom: 4px;
+}
+.accountGrid,
+.pairGrid,
+.statsPanel,
+.trio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(335px, 31%);
+  gap: 18px;
+}
+.pairGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.statsPanel {
+  grid-template-columns: repeat(4, 1fr);
+  padding: 24px;
+  gap: 0;
+}
+.statsPanel .stat,
+.trio .stat {
+  padding-inline: 23px;
+  border-left: 1px solid var(--line);
+}
+.statsPanel .stat:first-child,
+.trio .stat:first-child {
+  padding-left: 0;
+  border: 0;
+}
+.statsPanel .stat:last-child,
+.trio .stat:last-child {
+  padding-right: 0;
+}
+.curvePanel,
+.balancePanel,
+.wellTicket,
+.stressBox,
+.reserveBox,
+.textPanel,
+.pointsPanel {
+  padding: 23px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+}
+.curvePanel {
+  gap: 7px;
+  overflow: hidden;
+}
+.curvePanel .flexLine {
+  font-size: 13px;
+  color: var(--muted);
+}
+.curvePanel .hintButton {
+  margin-left: 4px;
+}
+.curvePanel .deskTabs button,
+.stressBox .deskTabs button {
+  min-height: 28px;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.equityTitle {
+  font-size: clamp(35px, 3vw, 46px);
+  font-weight: 520;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+}
+.equitySub {
+  font-size: 13px;
+  color: var(--muted);
+}
+.equitySub .up,
+.equitySub .down {
+  margin-right: 6px;
+  font-weight: 500;
+}
+.curveWrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 18px 66px 10px 0;
+}
+.curveGraph {
+  position: relative;
+  min-height: 191px;
+  flex: 1;
+  font-size: 11px;
+  color: var(--muted);
+  cursor: crosshair;
+}
+.curveGraph svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.curveGraph small {
+  position: absolute;
+  right: -67px;
+  translate: 0 -50%;
+  font-size: 11px;
+}
+.curveGraph i {
+  position: absolute;
+  pointer-events: none;
+  translate: -50% -50%;
+  width: 8px;
+  height: 8px;
+  background: var(--chart);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--chart) 15%, transparent);
+  border-radius: 50%;
+}
+.curveTimes {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.curvePanel p.curveNote {
+  font-size: 11px;
+  color: var(--dim);
+  margin-top: auto;
+}
+.balancePanel .unitBadge {
+  font-size: 13px;
+}
+.balancePanel .stat small {
+  font-size: 16px;
+  font-weight: 450;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+.compositionBar {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.compositionBar i {
+  display: block;
+}
+.balancePanel .details {
+  gap: 17px;
+}
+.balancePanel .dot {
+  margin: 0 6px 2px 0;
+  width: 8px;
+  height: 8px;
+}
+.balancePanel .dialogActions {
+  margin-top: auto;
+  padding-top: 5px;
+}
+.dialogActions a.action {
+  flex: 1;
+}
+.wellValue {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.wellBig {
+  padding: 26px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-between;
+  background: radial-gradient(
+    ellipse 54% 125% at 95% -22%,
+    color-mix(in srgb, var(--chart) 13%, transparent),
+    transparent
+  );
+}
+.wellBig .flexLine {
+  font-size: 13px;
+  color: var(--muted);
+}
+.epoch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.wellLimit {
+  margin-top: auto;
+  padding-top: 23px;
+}
+.wellLimit .meter {
+  height: 7px;
+  margin-bottom: 11px;
+}
+.wellLimit .flexLine {
+  font-size: 12px;
+}
+.trio {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  padding: 23px 26px;
+  border-block: 1px solid var(--line);
+}
+.trio .stat > strong {
+  font-size: clamp(19px, 1.62vw, 26px);
+}
+.wellRisk {
+  padding: 26px;
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+.wellRisk p {
+  max-width: 640px;
+  line-height: 1.6;
+}
+.wellTicket {
+  gap: 18px;
+}
+.wellTicket > .quick {
+  margin-top: -9px;
+}
+.wellTicket > .details {
+  padding-top: 2px;
+  gap: 14px;
+}
+.wellTicket .action.full {
+  margin-top: auto;
+}
+.desk .panelHead h2 small {
+  font-size: 13px;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.wrapHeader {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.stressBox .equityTitle {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+.stressBox .meter:nth-child(4) > div {
+  background: #6db7fa;
+}
+.stressBox .details {
+  gap: 9px;
+}
+.stressBox .details .datum:nth-child(3) {
+  margin-top: 6px;
+}
+.stressBox > p,
+.reserveBox > a,
+.textPanel > a {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.tableMeter,
+.lossItem,
+.mockName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tableMeter {
+  min-width: 94px;
+  font-size: 12px;
+}
+.tableMeter .meter {
+  width: 60px;
+  min-width: 40px;
+  flex: 1;
+}
+.lossList {
+  padding-bottom: 9px;
+}
+.lossItem {
+  align-items: flex-start;
+  padding: 0 22px;
+  gap: 13px;
+  margin: 16px 0;
+}
+.lossItem > span {
+  font-weight: 500;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  border-radius: 50%;
+  height: 25px;
+  width: 25px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.lossItem p {
+  margin-top: 3px;
+}
+.lossItem:last-child {
+  margin-bottom: 12px;
+}
+.feeList > div:nth-child(2) {
+  padding: 22px;
+  display: grid;
+  gap: 23px;
+}
+.feeList .details {
+  gap: 20px;
+}
+.textPanel {
+  gap: 12px;
+}
+.mockName i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.boardExamples td {
+  height: 57px;
+}
+.boardExamples > p {
+  padding: 18px 22px;
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+}
+.pointsPanel > svg {
+  color: var(--accent);
+}
+.pointsPanel .details {
+  padding-block: 16px;
+  margin-block: auto;
+}
+@media (max-width: 1330px) {
+  .statsPanel .stat,
+  .trio .stat {
+    padding-inline: 15px;
+  }
+  .curvePanel,
+  .balancePanel,
+  .wellTicket,
+  .stressBox,
+  .reserveBox,
+  .textPanel,
+  .pointsPanel {
+    padding: 21px;
+  }
+  .accountGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 32%);
+  }
+}
+@media (max-width: 980px) {
+  .statsPanel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 21px;
+  }
+  .statsPanel .stat:nth-child(odd) {
+    border: 0;
+    padding-left: 0;
+  }
+  .accountGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(286px, 36%);
+  }
+  .trio {
+    padding: 20px;
+  }
+  .trio .stat {
+    padding-inline: 12px;
+  }
+  .trio .stat > span {
+    font-size: 11px;
+  }
+  .wellBig,
+  .wellRisk {
+    padding: 22px;
+  }
+  .curvePanel .flexLine {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 800px) {
+  .deskPage,
+  .accountGrid,
+  .pairGrid {
+    gap: 14px;
+  }
+  .accountGrid,
+  .pairGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .curveGraph {
+    min-height: 206px;
+  }
+  .deskPage .viewHead {
+    margin-bottom: 0;
+  }
+  .statsPanel {
+    padding: 19px;
+  }
+  .trio {
+    padding: 21px;
+  }
+  .balancePanel,
+  .wellTicket,
+  .reserveBox,
+  .stressBox,
+  .pointsPanel {
+    gap: 17px;
+  }
+  .deskPage .panelHead {
+    padding: 16px 20px;
+  }
+  .statsPanel .stat > strong {
+    font-size: 24px;
+  }
+  .lossItem {
+    padding-inline: 18px;
+  }
+  .panel .wrapHeader .deskTabs {
+    max-width: 100%;
+  }
+}
+@media (max-width: 550px) {
+  .deskPage .viewHead {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .deskPage .viewHead:has(p) {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .deskPage .viewHead p {
+    margin-bottom: 3px;
+  }
+  .deskPage .panelHead,
+  .curvePanel,
+  .balancePanel,
+  .wellTicket,
+  .stressBox,
+  .reserveBox,
+  .textPanel,
+  .pointsPanel,
+  .wellBig,
+  .wellRisk,
+  .statsPanel,
+  .trio {
+    padding: 16px;
+  }
+  .equityTitle {
+    font-size: 33px;
+  }
+  .trio .stat {
+    padding: 0;
+    border: 0;
+    gap: 5px;
+  }
+  .trio {
+    gap: 14px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .trio .stat:last-child {
+    grid-column: 1/-1;
+  }
+  .trio .stat > span {
+    font-size: 12px;
+  }
+  .curveGraph {
+    min-height: 160px;
+  }
+  .curvePanel .deskTabs button,
+  .stressBox .deskTabs button {
+    padding-inline: 7px;
+    font-size: 11px;
+    min-height: 28px;
+  }
+  .curvePanel .deskTabs {
+    gap: 1px;
+  }
+  .statsPanel .stat > strong {
+    font-size: 20px;
+  }
+  .statsPanel .stat {
+    padding-inline: 10px;
+  }
+  .statsPanel .stat:nth-child(even) {
+    padding-right: 0;
+  }
+  .statsPanel .stat small {
+    font-size: 11px;
+  }
+  .wellLimit .flexLine {
+    font-size: 11px;
+  }
+  .deskPage .panelHead h2 {
+    font-size: 15px;
+  }
+  .deskPage .panelHead {
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .curveTimes {
+    font-size: 10px;
+  }
+  .curveWrap {
+    margin-right: 56px;
+  }
+  .curveGraph small {
+    right: -56px;
+    font-size: 10px;
+  }
+}
