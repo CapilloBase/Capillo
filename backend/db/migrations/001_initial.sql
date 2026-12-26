@@ -1,0 +1,1 @@
+-- Product persistence tables will be added after the M0 verification gates.
